@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_DEBUG: "${DJANGO_DEBUG:-1}"
+      DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-127.0.0.1,localhost,0.0.0.0}"
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:-change-me-before-public-deploy}"
+      DJANGO_SQLITE_PATH: "${DJANGO_SQLITE_PATH:-/app/data/db.sqlite3}"
+    volumes:
+      - sqlite-data:/app/data
+      - media-data:/app/mysite/uploads
+      - static-data:/app/mysite/staticfiles
+
+volumes:
+  sqlite-data:
+  media-data:
+  static-data:
